@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark"] {
+  --bg-primary: #07080a;
+  --bg-elevated: #111216;
+  --bg-surface: #16181e;
+  --bg-surface-hover: #1d2028;
+  --bg-glass: rgba(17, 18, 22, 0.82);
+  --text-primary: #f4f4f6;
+  --text-secondary: #a1a6b3;
+  --text-muted: #6b707d;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --accent: #e5a93c;
+  --accent-soft: rgba(229, 169, 60, 0.14);
+  --accent-text: #0a0a0c;
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+  --shadow-card: 0 14px 36px -14px rgba(0, 0, 0, 0.75);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg-primary: #f7f6f3;
+  --bg-elevated: #ffffff;
+  --bg-surface: #efede8;
+  --bg-surface-hover: #e6e3dc;
+  --bg-glass: rgba(255, 255, 255, 0.86);
+  --text-primary: #141518;
+  --text-secondary: #525661;
+  --text-muted: #7c818d;
+  --border-subtle: rgba(20, 21, 24, 0.09);
+  --border-strong: rgba(20, 21, 24, 0.18);
+  --accent: #c58214;
+  --accent-soft: rgba(197, 130, 20, 0.12);
+  --accent-text: #ffffff;
+  --success: #059669;
+  --success-soft: rgba(5, 150, 105, 0.12);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.12);
+  --shadow-card: 0 12px 30px -12px rgba(20, 21, 24, 0.14);
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Subtle cinematic ambient vignette in dark mode */
+[data-theme="dark"] body {
+  background-image: radial-gradient(
+    ellipse 80% 45% at 50% -10%,
+    rgba(229, 169, 60, 0.06),
+    transparent 65%
+  );
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+@keyframes fadeInSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-slide {
+  animation: fadeInSlideUp 0.22s ease-out both;
+}
