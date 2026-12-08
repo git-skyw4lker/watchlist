@@ -5,6 +5,7 @@ import { isSupabaseConfigured, isTmdbConfigured } from "@/lib/env";
 import { getInitialWatchlistData } from "@/lib/movies-server";
 import { SetupNotice } from "@/components/watchlist/SetupNotice";
 import { WatchlistDashboard } from "@/components/watchlist/WatchlistDashboard";
+import { WatchlistSkeleton } from "@/components/watchlist/WatchlistSkeleton";
 
 async function DashboardLoader() {
   if (!isSupabaseConfigured()) {
@@ -36,16 +37,7 @@ async function DashboardLoader() {
 
 export default function HomePage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen flex flex-col items-center justify-center gap-3">
-          <div className="h-8 w-8 rounded-full border-2 border-amber-400 border-t-transparent animate-spin" />
-          <p className="text-xs tracking-wide uppercase opacity-60">
-            Loading LightPix Watchlist...
-          </p>
-        </div>
-      }
-    >
+    <Suspense fallback={<WatchlistSkeleton />}>
       <DashboardLoader />
     </Suspense>
   );

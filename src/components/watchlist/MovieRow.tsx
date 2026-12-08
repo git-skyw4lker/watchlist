@@ -73,7 +73,7 @@ export function MovieRow({
     <article
       ref={isOverlay ? undefined : setNodeRef}
       style={style}
-      className={`group rounded-2xl p-2.5 sm:p-3 flex items-center gap-3 sm:gap-4 transition-colors hover:border-white/15 ${
+      className={`group rounded-2xl p-2.5 sm:p-3 flex items-center gap-3 sm:gap-4 transition-all duration-200 hover:-translate-y-[1px] hover:shadow-lg hover:border-white/20 ${
         isDragging ? "opacity-35" : "opacity-100"
       }`}
     >
@@ -123,6 +123,7 @@ export function MovieRow({
           title={movie.title}
           size="w185"
           sizes="44px"
+          className="transition-transform duration-300 ease-out group-hover:scale-105"
         />
       </div>
 
@@ -210,7 +211,7 @@ export function MovieRow({
       </div>
 
       {/* External Links + Actions */}
-      <div className="flex items-center gap-1.5 shrink-0">
+      <div className="flex items-center gap-1.5 shrink-0 sm:opacity-80 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 transition-opacity duration-200">
         {imdbUrl && (
           <a
             href={imdbUrl}

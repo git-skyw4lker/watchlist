@@ -93,7 +93,7 @@ export function FilterToolbar({
         {/* Tabs */}
         <nav
           aria-label="Watchlist views"
-          className="inline-flex p-1 rounded-xl self-start"
+          className="inline-flex p-1 rounded-xl w-full sm:w-auto self-start"
           style={{
             backgroundColor: "var(--bg-elevated)",
             border: "1px solid var(--border-subtle)",
@@ -106,7 +106,7 @@ export function FilterToolbar({
                 key={tab.id}
                 type="button"
                 onClick={() => onTabChange(tab.id)}
-                className="px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all flex items-center gap-2 cursor-pointer"
+                className="flex-1 sm:flex-initial justify-center px-2.5 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5 sm:gap-2 cursor-pointer whitespace-nowrap"
                 style={
                   isActive
                     ? {
@@ -118,7 +118,7 @@ export function FilterToolbar({
               >
                 <span>{tab.label}</span>
                 <span
-                  className="text-xs font-mono px-1.5 py-0.5 rounded-md"
+                  className="text-[11px] sm:text-xs font-mono px-1.5 py-0.5 rounded-md"
                   style={{
                     backgroundColor: isActive
                       ? "var(--accent-soft)"
@@ -134,9 +134,9 @@ export function FilterToolbar({
         </nav>
 
         {/* Search + Sort + View Controls */}
-        <div className="flex flex-wrap items-center gap-2 flex-1 lg:justify-end">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 flex-1 lg:justify-end">
           {/* Search within watchlist */}
-          <div className="relative flex-1 min-w-[210px] max-w-sm">
+          <div className="relative w-full sm:flex-1 sm:min-w-[200px] sm:max-w-sm">
             <Search
               className="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2"
               style={{ color: "var(--text-muted)" }}
@@ -166,57 +166,66 @@ export function FilterToolbar({
             )}
           </div>
 
-          {/* Sort selector */}
-          <div className="relative">
-            <ArrowUpDown
-              className="h-3.5 w-3.5 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-              style={{ color: "var(--text-muted)" }}
-            />
-            <select
-              value={sortMode}
-              onChange={(e) => onSortModeChange(e.target.value as SortMode)}
-              aria-label="Sort movies"
-              className="appearance-none rounded-xl pl-8 pr-7 py-2 text-sm outline-none cursor-pointer"
+          {/* Compact Secondary Controls Row on Mobile */}
+          <div className="flex items-center gap-2 w-full sm:w-auto">
+            {/* Sort selector */}
+            <div className="relative flex-1 sm:flex-initial">
+              <ArrowUpDown
+                className="h-3.5 w-3.5 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                style={{ color: "var(--text-muted)" }}
+              />
+              <select
+                value={sortMode}
+                onChange={(e) => onSortModeChange(e.target.value as SortMode)}
+                aria-label="Sort movies"
+                className="w-full sm:w-auto appearance-none rounded-xl pl-8 pr-7 py-2 text-sm outline-none cursor-pointer"
+                style={{
+                  backgroundColor: "var(--bg-elevated)",
+                  border: "1px solid var(--border-subtle)",
+                  color: "var(--text-primary)",
+                }}
+              >
+                <option value="custom">Custom Order</option>
+                <option value="release_desc">Release Year (Newest)</option>
+                <option value="release_asc">Release Year (Oldest)</option>
+                <option value="tmdb_desc">TMDB Rating</option>
+                <option value="imdb_desc">IMDb Rating</option>
+                <option value="added_desc">Recently Added</option>
+              </select>
+              <ChevronDown
+                className="h-3.5 w-3.5 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
+                style={{ color: "var(--text-muted)" }}
+              />
+            </div>
+
+            {/* Filter toggle */}
+            <button
+              type="button"
+              onClick={() => setShowFilters((prev) => !prev)}
+              aria-expanded={showFilters}
+              aria-label="Toggle filters"
+              className="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm transition-colors cursor-pointer shrink-0"
               style={{
-                backgroundColor: "var(--bg-elevated)",
+                backgroundColor:
+                  showFilters || hasActiveFilters
+                    ? "var(--accent-soft)"
+                    : "var(--bg-elevated)",
+                color:
+                  showFilters || hasActiveFilters
+                    ? "var(--accent)"
+                    : "var(--text-secondary)",
                 border: "1px solid var(--border-subtle)",
-                color: "var(--text-primary)",
               }}
             >
-              <option value="custom">Custom Order</option>
-              <option value="release_desc">Release Year (Newest)</option>
-              <option value="release_asc">Release Year (Oldest)</option>
-              <option value="tmdb_desc">TMDB Rating</option>
-              <option value="imdb_desc">IMDb Rating</option>
-              <option value="added_desc">Recently Added</option>
-            </select>
-            <ChevronDown
-              className="h-3.5 w-3.5 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none"
-              style={{ color: "var(--text-muted)" }}
-            />
-          </div>
-
-          {/* Filter toggle */}
-          <button
-            type="button"
-            onClick={() => setShowFilters((prev) => !prev)}
-            aria-expanded={showFilters}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm transition-colors cursor-pointer"
-            style={{
-              backgroundColor:
-                showFilters || hasActiveFilters
-                  ? "var(--accent-soft)"
-                  : "var(--bg-elevated)",
-              color:
-                showFilters || hasActiveFilters
-                  ? "var(--accent)"
-                  : "var(--text-secondary)",
-              border: "1px solid var(--border-subtle)",
-            }}
-          >
-            <SlidersHorizontal className="h-4 w-4" />
-            <span className="hidden sm:inline">Filters</span>
-          </button>
+              <SlidersHorizontal className="h-4 w-4" />
+              <span className="hidden sm:inline">Filters</span>
+              {hasActiveFilters && (
+                <span
+                  className="h-1.5 w-1.5 rounded-full sm:hidden"
+                  style={{ backgroundColor: "var(--accent)" }}
+                />
+              )}
+            </button>
 
           {/* View Mode Toggle */}
           <div
@@ -265,20 +274,21 @@ export function FilterToolbar({
           </div>
 
           {/* Preferences & Export/Import Menu */}
-          <div className="relative">
+          <div className="relative shrink-0">
             <button
               type="button"
               onClick={() => setShowOptionsMenu((prev) => !prev)}
               aria-expanded={showOptionsMenu}
               aria-label="Display options and export"
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-sm transition-colors cursor-pointer"
               style={{
                 backgroundColor: "var(--bg-elevated)",
                 color: "var(--text-secondary)",
                 border: "1px solid var(--border-subtle)",
               }}
             >
-              <span>Options</span>
+              <span className="hidden sm:inline">Options</span>
+              <span className="sm:hidden">More</span>
               <ChevronDown className="h-3.5 w-3.5" />
             </button>
 
@@ -393,13 +403,14 @@ export function FilterToolbar({
               }}
             />
           </div>
+          </div>
         </div>
       </div>
 
       {/* Expandable Filter Row */}
       {showFilters && (
         <div
-          className="animate-fade-slide rounded-2xl p-3.5 flex flex-wrap items-center gap-3"
+          className="animate-fade-slide rounded-2xl p-3.5 grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3"
           style={{
             backgroundColor: "var(--bg-elevated)",
             border: "1px solid var(--border-subtle)",

@@ -9,7 +9,7 @@ import {
 } from "react";
 import { useRouter } from "next/navigation";
 import { arrayMove } from "@dnd-kit/sortable";
-import { AlertCircle, Film, Plus, RefreshCw } from "lucide-react";
+import { AlertCircle, Clapperboard, Film, Plus, RefreshCw, SearchX, Sparkles } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import {
   addMovieToDb,
@@ -669,35 +669,88 @@ export function WatchlistDashboard({
           </div>
         )}
 
-        {/* Movie List / Empty States */}
-        {filteredAndSortedMovies.length === 0 ? (
+        {/* Movie List / Loading / Empty States */}
+        {isRefreshing && movies.length === 0 ? (
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 sm:gap-5">
+            {Array.from({ length: 10 }).map((_, index) => (
+              <div
+                key={index}
+                className="rounded-2xl overflow-hidden flex flex-col"
+                style={{
+                  backgroundColor: "var(--bg-elevated)",
+                  border: "1px solid var(--border-subtle)",
+                }}
+              >
+                <div
+                  className="aspect-[2/3] w-full animate-pulse"
+                  style={{ backgroundColor: "var(--bg-surface)" }}
+                />
+                <div className="p-3.5 space-y-2.5">
+                  <div
+                    className="h-4 w-4/5 rounded-md animate-pulse"
+                    style={{ backgroundColor: "var(--bg-surface)" }}
+                  />
+                  <div
+                    className="h-3 w-1/2 rounded-md animate-pulse"
+                    style={{ backgroundColor: "var(--bg-surface)" }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : filteredAndSortedMovies.length === 0 ? (
           <div
-            className="rounded-2xl py-16 px-6 text-center animate-fade-slide"
+            className="relative overflow-hidden rounded-3xl py-16 px-6 text-center animate-fade-slide"
             style={{
               backgroundColor: "var(--bg-elevated)",
               border: "1px dashed var(--border-strong)",
             }}
           >
-            <Film
-              className="h-10 w-10 mx-auto mb-3 opacity-35"
-              style={{ color: "var(--text-muted)" }}
-            />
             {movies.length === 0 ? (
-              <>
-                <h2 className="text-lg font-medium">
+              <div className="relative max-w-md mx-auto">
+                <div
+                  className="mx-auto mb-5 h-16 w-16 rounded-2xl flex items-center justify-center shadow-lg"
+                  style={{
+                    backgroundColor: "var(--accent-soft)",
+                    color: "var(--accent)",
+                    border: "1px solid rgba(229, 169, 60, 0.25)",
+                  }}
+                >
+                  <Clapperboard className="h-8 w-8" />
+                </div>
+                <h2 className="text-xl font-semibold tracking-tight">
                   Your cinema queue is empty
                 </h2>
                 <p
-                  className="text-sm mt-1 max-w-md mx-auto"
+                  className="text-sm mt-2 leading-relaxed"
                   style={{ color: "var(--text-secondary)" }}
                 >
-                  Search TMDB to add your first film, organize your custom
-                  watching order, and track everything you watch.
+                  Search TMDB to add your first film, drag cards to prioritize
+                  what to watch next, and track everything you&apos;ve seen.
                 </p>
+
+                <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs">
+                  {["TMDB Search", "Drag to Reorder", "Watch History"].map(
+                    (feature) => (
+                      <span
+                        key={feature}
+                        className="px-2.5 py-1 rounded-full font-medium"
+                        style={{
+                          backgroundColor: "var(--bg-surface)",
+                          color: "var(--text-secondary)",
+                          border: "1px solid var(--border-subtle)",
+                        }}
+                      >
+                        {feature}
+                      </span>
+                    )
+                  )}
+                </div>
+
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(true)}
-                  className="mt-5 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all hover:brightness-105 cursor-pointer"
+                  className="mt-6 inline-flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:brightness-105 active:scale-[0.98] cursor-pointer"
                   style={{
                     backgroundColor: "var(--accent)",
                     color: "var(--accent-text)",
@@ -706,10 +759,19 @@ export function WatchlistDashboard({
                   <Plus className="h-4 w-4 stroke-[2.5]" />
                   <span>Add Your First Movie</span>
                 </button>
-              </>
+              </div>
             ) : hasActiveFilters ? (
-              <>
-                <h2 className="text-base font-medium">
+              <div className="max-w-md mx-auto">
+                <div
+                  className="mx-auto mb-4 h-12 w-12 rounded-2xl flex items-center justify-center"
+                  style={{
+                    backgroundColor: "var(--bg-surface)",
+                    color: "var(--text-muted)",
+                  }}
+                >
+                  <SearchX className="h-6 w-6" />
+                </div>
+                <h2 className="text-base font-semibold">
                   No matching movies found
                 </h2>
                 <p
@@ -721,18 +783,28 @@ export function WatchlistDashboard({
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="mt-4 px-4 py-2 rounded-xl text-sm font-medium cursor-pointer"
+                  className="mt-5 px-4 py-2 rounded-xl text-sm font-medium transition-colors hover:brightness-110 cursor-pointer"
                   style={{
                     backgroundColor: "var(--bg-surface)",
                     color: "var(--accent)",
+                    border: "1px solid var(--border-subtle)",
                   }}
                 >
                   Clear All Filters
                 </button>
-              </>
+              </div>
             ) : activeTab === "to_watch" ? (
-              <>
-                <h2 className="text-base font-medium">
+              <div className="max-w-md mx-auto">
+                <div
+                  className="mx-auto mb-4 h-12 w-12 rounded-2xl flex items-center justify-center"
+                  style={{
+                    backgroundColor: "var(--accent-soft)",
+                    color: "var(--accent)",
+                  }}
+                >
+                  <Sparkles className="h-6 w-6" />
+                </div>
+                <h2 className="text-base font-semibold">
                   You&apos;ve watched everything in your queue
                 </h2>
                 <p
@@ -745,19 +817,28 @@ export function WatchlistDashboard({
                 <button
                   type="button"
                   onClick={() => setIsAddModalOpen(true)}
-                  className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer"
+                  className="mt-5 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all hover:brightness-105 cursor-pointer"
                   style={{
                     backgroundColor: "var(--accent)",
                     color: "var(--accent-text)",
                   }}
                 >
-                  <Plus className="h-4 w-4" />
+                  <Plus className="h-4 w-4 stroke-[2.5]" />
                   <span>Add Movie</span>
                 </button>
-              </>
+              </div>
             ) : (
-              <>
-                <h2 className="text-base font-medium">No watched films yet</h2>
+              <div className="max-w-md mx-auto">
+                <div
+                  className="mx-auto mb-4 h-12 w-12 rounded-2xl flex items-center justify-center"
+                  style={{
+                    backgroundColor: "var(--bg-surface)",
+                    color: "var(--text-muted)",
+                  }}
+                >
+                  <Film className="h-6 w-6" />
+                </div>
+                <h2 className="text-base font-semibold">No watched films yet</h2>
                 <p
                   className="text-sm mt-1"
                   style={{ color: "var(--text-secondary)" }}
@@ -765,7 +846,7 @@ export function WatchlistDashboard({
                   Movies you mark as watched will be preserved here with their
                   watch dates.
                 </p>
-              </>
+              </div>
             )}
           </div>
         ) : (

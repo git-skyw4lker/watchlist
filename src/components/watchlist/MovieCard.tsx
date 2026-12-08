@@ -68,7 +68,7 @@ export function MovieCard({
     <article
       ref={isOverlay ? undefined : setNodeRef}
       style={style}
-      className={`group relative rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl ${
+      className={`group relative rounded-2xl overflow-hidden flex flex-col transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-2xl hover:border-white/20 ${
         isDragging ? "opacity-35 scale-[0.98]" : "opacity-100"
       }`}
     >
@@ -91,16 +91,65 @@ export function MovieCard({
           posterPath={movie.poster_path}
           title={movie.title}
           size="w500"
-          className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+          className="transition-transform duration-500 ease-out group-hover:scale-[1.06]"
         />
 
         {/* Subtle bottom gradient for legibility */}
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/80 via-black/30 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/85 via-black/35 to-transparent pointer-events-none transition-opacity duration-300" />
+
+        {/* Desktop Hover Quick-Actions Overlay */}
+        {!isOverlay && (
+          <div className="hidden sm:flex absolute inset-0 items-center justify-center gap-2 bg-black/45 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200 z-10">
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggleWatched(movie);
+              }}
+              title={movie.watched ? "Mark as unwatched" : "Mark as watched"}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold shadow-lg transition-transform duration-150 hover:scale-105 active:scale-95 cursor-pointer"
+              style={{
+                backgroundColor: movie.watched
+                  ? "rgba(24, 24, 28, 0.9)"
+                  : "var(--accent)",
+                color: movie.watched ? "#f4f4f6" : "var(--accent-text)",
+                border: movie.watched
+                  ? "1px solid rgba(255, 255, 255, 0.16)"
+                  : "none",
+              }}
+            >
+              {movie.watched ? (
+                <>
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  <span>Unwatch</span>
+                </>
+              ) : (
+                <>
+                  <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+                  <span>Watched</span>
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onRequestDelete(movie);
+              }}
+              aria-label={`Remove ${movie.title}`}
+              title="Remove permanently"
+              className="p-2 rounded-xl bg-black/75 text-zinc-200 border border-white/15 shadow-lg transition-all duration-150 hover:bg-red-500 hover:text-white hover:border-red-400 hover:scale-105 active:scale-95 cursor-pointer"
+            >
+              <Trash2 className="h-4 w-4" />
+            </button>
+          </div>
+        )}
 
         {/* Priority Badge */}
         {showPriorityNumber && (
           <span
-            className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg text-[11px] font-mono font-semibold backdrop-blur-md"
+            className="absolute top-2.5 left-2.5 z-20 px-2 py-0.5 rounded-lg text-[11px] font-mono font-semibold backdrop-blur-md"
             style={{
               backgroundColor: "rgba(10, 10, 14, 0.78)",
               color: movie.watched ? "#a1a6b3" : "#f5c469",
@@ -120,7 +169,7 @@ export function MovieCard({
             onClick={(e) => e.stopPropagation()}
             aria-label={`Drag to reorder ${movie.title}`}
             title="Drag to reorder"
-            className="touch-none absolute top-2.5 right-2.5 p-1.5 rounded-lg backdrop-blur-md opacity-85 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-opacity cursor-grab active:cursor-grabbing"
+            className="touch-none absolute top-2.5 right-2.5 z-20 p-1.5 rounded-lg backdrop-blur-md opacity-85 sm:opacity-0 sm:group-hover:opacity-100 focus:opacity-100 transition-opacity cursor-grab active:cursor-grabbing"
             style={{
               backgroundColor: "rgba(10, 10, 14, 0.76)",
               color: "#f4f4f6",

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     "A cinematic, minimal personal movie watchlist and film journal powered by TMDB and Supabase.",
 };
 
-export default function RootLayout ({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;

@@ -47,27 +47,27 @@ export function HeaderBar({
         borderBottom: "1px solid var(--border-subtle)",
       }}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           {/* Brand + Subtitle */}
-          <div className="flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3.5">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
               <div
-                className="h-10 w-10 rounded-xl flex items-center justify-center shrink-0"
+                className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl flex items-center justify-center shrink-0"
                 style={{
                   backgroundColor: "var(--accent-soft)",
                   color: "var(--accent)",
                 }}
               >
-                <Film className="h-5 w-5" />
+                <Film className="h-4 w-4 sm:h-5 sm:w-5" />
               </div>
-              <div>
-                <div className="flex items-center gap-2.5">
-                  <h1 className="text-xl sm:text-2xl font-semibold tracking-tight leading-none">
+              <div className="min-w-0">
+                <div className="flex items-center gap-2">
+                  <h1 className="text-lg sm:text-2xl font-semibold tracking-tight leading-none truncate">
                     LightPix Watchlist
                   </h1>
                   <span
-                    className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full transition-opacity"
+                    className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full transition-opacity shrink-0"
                     style={{
                       backgroundColor: "var(--bg-surface)",
                       color: isSaving ? "var(--accent)" : "var(--text-muted)",
@@ -76,18 +76,18 @@ export function HeaderBar({
                     {isSaving ? (
                       <>
                         <Loader2 className="h-3 w-3 animate-spin" />
-                        <span>Saving</span>
+                        <span className="hidden xs:inline">Saving</span>
                       </>
                     ) : (
                       <>
                         <Check className="h-3 w-3 text-emerald-400" />
-                        <span>Synced</span>
+                        <span className="hidden xs:inline">Synced</span>
                       </>
                     )}
                   </span>
                 </div>
                 <p
-                  className="text-xs sm:text-sm mt-1"
+                  className="hidden sm:block text-xs sm:text-sm mt-1"
                   style={{ color: "var(--text-secondary)" }}
                 >
                   Your personal cinema queue
@@ -96,7 +96,7 @@ export function HeaderBar({
             </div>
 
             {/* Mobile quick actions */}
-            <div className="flex items-center gap-2 md:hidden">
+            <div className="flex items-center gap-1.5 md:hidden shrink-0">
               <button
                 type="button"
                 onClick={onToggleTheme}
@@ -129,11 +129,11 @@ export function HeaderBar({
           </div>
 
           {/* Right Action Cluster */}
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex items-center gap-2 sm:gap-2.5">
             <button
               type="button"
               onClick={onOpenAddModal}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold shadow-sm transition-all hover:brightness-105 active:scale-[0.98] cursor-pointer"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-sm font-semibold shadow-sm transition-all hover:brightness-105 active:scale-[0.98] cursor-pointer"
               style={{
                 backgroundColor: "var(--accent)",
                 color: "var(--accent-text)",
@@ -148,7 +148,7 @@ export function HeaderBar({
               onClick={onPickRandom}
               disabled={toWatchCount === 0}
               title="Pick a random movie from your To Watch queue"
-              className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl text-sm font-medium transition-all hover:brightness-110 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
               style={{
                 backgroundColor: "var(--bg-surface)",
                 color: "var(--text-primary)",
@@ -211,8 +211,8 @@ export function HeaderBar({
         </div>
 
         {/* Minimal Stats + Progress Row */}
-        <div className="mt-4 pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-white/[0.05]">
-          <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm">
+        <div className="mt-3 sm:mt-4 pt-2.5 sm:pt-3 flex items-center justify-between gap-3 border-t border-white/[0.05]">
+          <div className="flex items-center gap-3 sm:gap-4 text-xs sm:text-sm">
             <div className="flex items-center gap-1.5">
               <span
                 className="inline-block h-2 w-2 rounded-full"
@@ -226,7 +226,7 @@ export function HeaderBar({
               <span style={{ color: "var(--text-secondary)" }}>Watched:</span>
               <span className="font-mono font-semibold">{watchedCount}</span>
             </div>
-            <div className="flex items-center gap-1.5">
+            <div className="hidden sm:flex items-center gap-1.5">
               <span style={{ color: "var(--text-muted)" }}>Total:</span>
               <span
                 className="font-mono font-medium"
@@ -237,7 +237,7 @@ export function HeaderBar({
             </div>
           </div>
 
-          <div className="flex items-center gap-3 min-w-[180px] sm:w-64">
+          <div className="flex items-center gap-2.5 sm:gap-3 w-32 sm:w-64 shrink-0">
             <div
               className="flex-1 h-1.5 rounded-full overflow-hidden"
               style={{ backgroundColor: "var(--bg-surface)" }}
@@ -251,10 +251,10 @@ export function HeaderBar({
               />
             </div>
             <span
-              className="text-xs font-mono tabular-nums"
+              className="text-[11px] sm:text-xs font-mono tabular-nums shrink-0"
               style={{ color: "var(--text-muted)" }}
             >
-              {watchedPercent}% watched
+              {watchedPercent}%<span className="hidden sm:inline"> watched</span>
             </span>
           </div>
         </div>

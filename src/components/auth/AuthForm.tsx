@@ -99,7 +99,9 @@ export function AuthForm({ initialError }: { initialError?: string }) {
         >
           <Film className="h-6 w-6" />
         </div>
-        <h1 className="text-2xl font-semibold tracking-tight">LightPix Watchlist</h1>
+        <h1 className="text-2xl font-semibold tracking-tight">
+          LightPix Watchlist
+        </h1>
         <p className="text-sm mt-1" style={{ color: "var(--text-secondary)" }}>
           Your personal cinema queue &amp; film journal
         </p>
