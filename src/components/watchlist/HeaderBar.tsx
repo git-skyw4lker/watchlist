@@ -64,7 +64,7 @@ export function HeaderBar({
               <div>
                 <div className="flex items-center gap-2.5">
                   <h1 className="text-xl sm:text-2xl font-semibold tracking-tight leading-none">
-                    My Watchlist
+                    LightPix Watchlist
                   </h1>
                   <span
                     className="inline-flex items-center gap-1 text-[11px] font-medium px-2 py-0.5 rounded-full transition-opacity"

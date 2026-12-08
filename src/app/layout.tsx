@@ -13,12 +13,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "My Watchlist — Your Personal Cinema Queue",
+  title: "LightPix Watchlist — Your Personal Cinema Queue",
   description:
     "A cinematic, minimal personal movie watchlist and film journal powered by TMDB and Supabase.",
 };
 
-export default function RootLayout({
+export default function RootLayout ({
   children,
 }: Readonly<{
   children: React.ReactNode;

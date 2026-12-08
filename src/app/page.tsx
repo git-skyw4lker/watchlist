@@ -41,7 +41,7 @@ export default function HomePage() {
         <div className="min-h-screen flex flex-col items-center justify-center gap-3">
           <div className="h-8 w-8 rounded-full border-2 border-amber-400 border-t-transparent animate-spin" />
           <p className="text-xs tracking-wide uppercase opacity-60">
-            Loading My Watchlist...
+            Loading LightPix Watchlist...
           </p>
         </div>
       }

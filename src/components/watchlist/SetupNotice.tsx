@@ -30,7 +30,7 @@ export function SetupNotice({
           </div>
           <div>
             <h1 className="text-2xl font-semibold tracking-tight">
-              My Watchlist
+              LightPix Watchlist
             </h1>
             <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
               Configuration required before connecting your personal cinema queue
